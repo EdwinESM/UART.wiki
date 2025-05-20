@@ -33,7 +33,19 @@
 * Aqui se indica el punto de entrada del programa.
 
 ![image](https://github.com/user-attachments/assets/9213407e-1676-4407-931f-1b8429c44674)
-* La primera linea abra una conexión serial en el puerto "/dev/ttyACM0" a 9600 badios
+* La primera linea abra una conexión serial en el puerto "/dev/ttyACM0" a 9600 baudios y tambien se declara "timeout=1", que nos permite tener una espera de 1 segundo entre mensaje.
+* La segunda linea limpia el buffer de entrada, lo que descarta cualquier dato viejo que haya quedado antes de iniciar.
+
+![image](https://github.com/user-attachments/assets/5e60b522-4512-49ed-9fff-e5ad05497cfc)
+* Dentro del bucle se establece un if el cual estara revisando si hay datos esperando a ser leidos en el puerto serial.
+> * La funcion ser.in_waiting te dice cuántos bytes hay listos para leer.
+* En la siguiente linea, se lee la linea completa hasta encontrar un salto de línea "\n"
+> * dedode ('utf-8') convierte los bytes a texto.
+> * rstrip() elimina los espacios y saltos de línea del final.
+* Y por ultimo se imprime la línea recibida en la terminal de la Raspberry Pi.
+
+
+
 
 
 

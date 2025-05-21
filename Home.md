@@ -1,4 +1,39 @@
-# UART
+# Introducción
+La comunicación entre una placa de desarrollo como el Arduino y una Raspberry Pi es una herramienta útil para comprender los principios de transmisión de datos entre dispositivos a través del puerto serial. Este trabajo tiene como propósito establecer una conexión básica entre ambos sistemas mediante un canal serial USB, permitiendo el envío y recepción de mensajes de forma controlada.
+
+# Descripción
+En este trabajo se establece una comunicación entre una placa Arduino y una Raspberry Pi mediante un canal serial USB, con el objetivo de enviar una secuencia de mensajes desde el Arduino y recibirlos e imprimirlos en tiempo real desde la Raspberry.
+
+**Se emplean las siguientes herramientas:**
+* Arduino UNO. 
+* Raspberry Pi. (con sistema Linux)
+* Lenguaje C++ en el entorno de Arduino.
+* Python 3 con la librería pyserial.
+* Puerto serial (/dev/ttyACM0) como medio de comunicación.
+
+**Los siguientes elementos garantizan el correcto funcionamiento del sistema:**
+* La velocidad de transmisión serial. (9600 baudios)
+* La sincronización entre los mensajes enviados y el buffer de recepción.
+* El uso de Serial.println() en Arduino y readline() en Python para una interpretación clara de losq datos.
+
+# Metodología
+Se codificó un programa en Arduino que envía 7 mensajes de texto por el puerto serial, uno cada segundo. En paralelo, se programó un script en Python que detecta y muestra cada mensaje recibido por el puerto /dev/ttyACM0.
+
+**Entradas:**
+* Programa en Arduino con los mensajes predefinidos.
+* Señales USB transmitidas hacia la Raspberry Pi.
+
+**Salidas:**
+* Mensajes impresos en consola mediante Python.
+* Flujo visual en tiempo real de la transmisión.
+
+**Condiciones de operación del experimento::**
+* Comunicación estable y sin errores en el puerto serial.
+* Energía suficiente para ambos dispositivos.
+* Prueba realizada en entorno controlado sin interferencias en el puerto USB.
+
+
+# Explicación de los codigos
 ## Codigo de Arduino
 ![image](https://github.com/user-attachments/assets/a5df354e-e09c-409e-9c43-c0fce46f88ce)
 * Aqui declaramos un arreglo de cadenas de texto, al cual llamamos "mensajes".
@@ -43,6 +78,22 @@
 > * dedode ('utf-8') convierte los bytes a texto.
 > * rstrip() elimina los espacios y saltos de línea del final.
 * Y por ultimo se imprime la línea recibida en la terminal de la Raspberry Pi.
+
+# Resultados
+En la siguiente liga hay un video donde se aprecia los resultados de la practica.
+* https://drive.google.com/file/d/1FYjT17MZqxm31dWAINwMR5mn7JN5JJ5Y/view?usp=sharing
+
+# Conlusión
+La correcta configuración del puerto serial y la coincidencia en los parámetros de comunicación (baudios, codificación de caracteres) son cruciales para obtener resultados fiables, en estos entornos como es el de Arduino, Python los cuales nos permitieron una comunicación efectiva entre microcontroladores. Pero este tipo de configuración puede ser utilizada para sistemas más complejos como el monitoreo de sensores, transmisión de datos IoT, etc.
+
+* Para mejorar o modificar la respuesta del sistema se pueden ajustar:
+> * El tiempo entre envíos (delay())
+> * La capacidad de respuesta del script Python (agregando logs, interfaz gráfica, etc.)
+
+
+
+
+
 
 
 
